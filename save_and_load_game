@@ -1,0 +1,57 @@
+import json #this is a library that helps store python data as text
+
+#this is to figure out what scene the player was in when the lost/closed the game
+def get_saved_scene(storymap, choicelist):
+    current_scene = storymap
+
+    #looping through the players choices 
+    for choice in choicelist:
+        if choice in current_scene:
+            current_scene = current_scene[choice]
+        else:
+            #this is for when the choice does not exist, handles errors by just restarting the game from the start
+            print("Could not restore the saved scene.")
+            return storymap
+
+    return current_scene
+
+
+def save_and_load_game(action, choicelist, hp, diamonds, toollist):
+    #the action parameter allows us to know whether we have to "save" the game or "load" the game
+    filename = "savegame.txt"
+
+    if action == "save":
+        #new dictionary to hold players information
+        game_data = {
+            "choices": choicelist,
+            "hp": hp,
+            "diamonds": diamonds,
+            "inventory": toollist
+        }
+
+        with open(filename, "w") as file:
+            json.dump(game_data, file, indent=4)
+
+        print("Game saved successfully!")
+
+    elif action == "load":
+        try:
+            with open(filename, "r") as file:
+                game_data = json.load(file)
+
+            choicelist = game_data["choices"]
+            hp = game_data["hp"]
+            diamonds = game_data["diamonds"]
+            toollist = game_data["inventory"]
+
+            print("Game loaded successfully!")
+
+            return choicelist, hp, diamonds, toollist
+
+        except FileNotFoundError:
+            print("No saved game found!")
+
+        except (json.JSONDecodeError, KeyError):
+            print("The save file is invalid!")
+
+    return choicelist, hp, diamonds, toollist
