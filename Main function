@@ -3,6 +3,20 @@ choicelist = []
 toollist = []
 diamonds = 0
 hp = 100
+
+action = input("Would you like to load a saved game? (yes/no): ")
+
+if action.lower() == "yes":
+    choicelist, hp, diamonds, toollist = save_and_load_game(
+        "load",
+        choicelist,
+        hp,
+        diamonds,
+        toollist
+    )
+
+    current_scene = get_saved_scene(storymap, choicelist)
+
 for i in range(4):
     if hp <= 0:
         print("\nYou have run out of HP! GAME OVER.")
@@ -11,8 +25,29 @@ for i in range(4):
         display_scene(current_scene)
         user_input = input("Enter your choice: ")
         selected_choice, choicenumber = get_valid_user_input(current_scene, user_input)
-        choicelist.append(choicenumber)
-        current_scene = current_scene[selected_choice] 
+
+        choice_data = current_scene[selected_choice]
+        next_scene = choice_data
+
+        valid, hp, diamonds, toollist = check_inventory(
+            choice_data,
+            next_scene,
+            toollist,
+            hp,
+            diamonds
+        )
+        
+        if valid:
+            choicelist.append(choicenumber)
+            current_scene = next_scene
+
+            save_and_load_game(
+                    "save",
+                    choicelist,
+                    hp,
+                    diamonds,
+                    toollist
+                )
 
 print("Wohoo! You found a big, pandora, box")
 import random
