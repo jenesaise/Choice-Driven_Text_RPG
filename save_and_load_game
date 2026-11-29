@@ -1,17 +1,24 @@
 import json #this is a library that helps store python data as text
 
-#this is to figure out what scene the player was in when the lost/closed the game
 def get_saved_scene(storymap, choicelist):
     current_scene = storymap
 
-    #looping through the players choices 
-    for choice in choicelist:
-        if choice in current_scene:
-            current_scene = current_scene[choice]
-        else:
-            #this is for when the choice does not exist, handles errors by just restarting the game from the start
-            print("Could not restore the saved scene.")
-            return storymap
+    # Join the choices together with dots
+    choice_number = ".".join(str(choice) for choice in choicelist)
+
+    # Add "choice " to the beginning
+    choice_key = "choice " + choice_number
+
+    # Find the stage and move inside it
+    stage_key = next(
+        key for key in current_scene
+        if key.startswith("Stage")
+    )
+
+    current_scene = current_scene[stage_key]
+
+    # Move into the player's saved choice
+    current_scene = current_scene[choice_key]
 
     return current_scene
 
