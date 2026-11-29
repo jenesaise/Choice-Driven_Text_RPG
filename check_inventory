@@ -15,7 +15,7 @@ def check_inventory(choice_data, scene_data, toollist, hp, diamonds):
         metadata = choice_text.split("*")[-1].strip()
 
         if "HP:" in metadata:
-            hp_change = int(effects.split("HP:")[-1].strip()) 
+            hp_change = int(metadata.split("HP:")[-1].strip()) 
             hp -= hp_change
             print("HP lost by", hp_change)
         if "Diamonds:" in metadata:
