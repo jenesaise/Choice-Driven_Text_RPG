@@ -1,0 +1,14 @@
+def update_player_state(current_scene,toollist,diamonds,hp):
+    for key in current_scene:
+        if key.startswith("Stage"):
+            got = current_scene[key].split(" & ")[1]
+            if got.startswith("Tools:"):
+                toollist.append(got[7:])
+                print("You got " + got[7:] + " tool")
+            elif got.startswith("Diamonds:"):
+                diamonds += int(got[11:])
+                print("You got +" + got[11:] + " diamonds")
+            elif got.startswith("HP:"):
+                hp -= int(got[5:])
+                print("Your health points decreased by" + got[5:] )
+    return toollist, diamonds,hp
