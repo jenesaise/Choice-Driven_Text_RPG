@@ -1,0 +1,37 @@
+def slow_print(text, delay=0.3):   #helper function
+    import time
+    words = text.split()
+    for word in words :
+        print(word, end=" ", flush=True)
+        time.sleep(delay)
+    print()  # Moves to a new line when the sentence finishes
+
+    
+
+def ending_rewards(diamonds):
+
+    chocolates = ["Now","galaxy", "paradise", "dairy milk", "snickers",  "Toblerone", "reeses", "mars", "milky way", "Roll ups", "M&Ms", "maltesers", "Twix", "Hershey's", "bounty", "ferrero rocher", "kitkat(UK)", "kinder egg", "kinder bueno", "Milka brookies"] #ranked
+    import random
+    diamonds_won = random.randint(10, 100)
+    candy_won = chocolates[random.randint(0,len(chocolates)-1)]
+
+    import time
+
+    print("Wohoo! You found a big, pandora, box")
+    box = "Outermost box > Inside box > Innermost box > " + candy_won + " chocolate and " + str(diamonds_won) + " diamonds"
+    win = box_open(box)
+    time.sleep(1)
+    slow_print("Opening the box...")
+    time.sleep(0.5)
+    print("Congratulations!!You won", win)
+    time.sleep(1.5)
+    slow_print("Exchanging all the diamonds for more chocolate...")  # (add a time wali cheez here if can)
+    diamonds_exchange = (diamonds_won + diamonds) % len(chocolates)
+    time.sleep(1)
+    print("You got additional " + chocolates[diamonds_exchange] + " chocolate!")
+
+    time.sleep(2)
+    print()
+    print("*** THE END! ***")
+    
+   #insert animation
