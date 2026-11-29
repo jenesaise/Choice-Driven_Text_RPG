@@ -10,38 +10,6 @@ def check_inventory(choice_data, scene_data, toollist, hp, diamonds):
             print("You need the", required_tool, "to do this!")
             return False, hp, diamonds, toollist
 
-    #the player does have the required tool
-    #finding the required game info from the current scene
-    for key in scene_data:
-        if key.startswith("Stage"):
-            scene_text = scene_data[key]
-
-            # Game information comes after the & symbol so we create a dictionary to access the required info
-            if "&" in scene_text:
-                effects = scene_text.split("&")[1]
-
-                # Add tools to inventory in case they dont already exist.
-                if "Tools:" in effects:
-                    tool = effects.split("Tools:")[-1].strip()
-
-                    if tool not in toollist:
-                        toollist.append(tool)
-                        print("You found:", tool)
-
-                # Apply HP changes.
-                if "HP:" in effects:
-                    hp_change = int(effects.split("HP:")[-1].strip()) #need to convert the hp value to integer cause we need to increment the actual hp
-                    hp += hp_change
-                    print("HP changed by", hp_change)
-
-                # Apply diamond changes.
-                if "Diamonds:" in effects:
-                    diamond_change = int(
-                        effects.split("Diamonds:")[-1].strip()
-                    )
-                    diamonds += diamond_change
-                    print("You gained", diamond_change, "diamonds!")
-
     # Handle rewards or requirements in the selected choice itself cause our dictionary has sometimes have choices like this to handle
     if "*" in choice_text:
         metadata = choice_text.split("*")[-1].strip()
