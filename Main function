@@ -1,50 +1,58 @@
-current_scene = storymap
-choicelist = []
-toollist = []
-diamonds = 0
-hp = 100
+def main():
+    hp = 100
+    diamonds = 0
+    toollist = []
+    choicelist = []
+    current_scene = storymap
 
-action = input("Would you like to load a saved game? (yes/no): ")
+    print("=" * 60)
+    slow_print("WELCOME TO THE HALLOWEEN RPG GAME!")
+    print("=" * 60)
 
-if action.lower() == "yes":
-    choicelist, hp, diamonds, toollist = save_and_load_game(
-        "load",
-        choicelist,
-        hp,
-        diamonds,
-        toollist
-    )
+    while True:
+        display_scene(current_scene, hp, diamonds, toollist)
+        print("\nEnter a choice number, or type SAVE, LOAD, or QUIT.")
+        user_input = input("Your choice: ").strip()
 
-    current_scene = get_saved_scene(storymap, choicelist)
+        if user_input.lower() == "save":
+            save_and_load_game("save", choicelist, hp, diamonds, toollist)
+            continue
 
-for i in range(4):
-    if hp <= 0:
-        print("\nYou have run out of HP! GAME OVER.")
-        break
-    else:
-        display_scene(current_scene)
-        user_input = int(input("Enter your choice: "))
-        selected_choice, choicenumber = get_valid_user_input(current_scene, user_input)
+        if user_input.lower() == "load":
+            choicelist, hp, diamonds, toollist = save_and_load_game(
+                "load", choicelist, hp, diamonds, toollist
+            )
+            current_scene = get_saved_scene(storymap, choicelist)
+            continue
 
-        choice_data = current_scene[selected_choice]
-        next_scene = choice_data
+        if user_input.lower() == "quit":
+            print("Thanks for playing!")
+            break
+
+        choice_key, choice_number = get_valid_user_input(
+            current_scene, user_input, choicelist
+        )
+        choice_data = current_scene[choice_key]
 
         valid, hp, diamonds, toollist = check_inventory(
-            choice_data,
-            next_scene,
-            toollist,
-            hp,
-            diamonds
+            choice_data, toollist, hp, diamonds
         )
-        
-        if valid:
-            choicelist.append(choicenumber)
-            current_scene = next_scene
+        if not valid:
+            continue
 
-            save_and_load_game(
-                    "save",
-                    choicelist,
-                    hp,
-                    diamonds,
-                    toollist
-                )
+        choicelist.append(choice_number)
+        toollist, diamonds, hp = update_player_state(
+            choice_data, toollist, diamonds, hp
+        )
+        current_scene = choice_data
+
+        has_choices = any(key.startswith("choice") for key in current_scene)
+        if not has_choices:
+            display_scene(current_scene, hp, diamonds, toollist)
+            slow_print("You have reached the end of your adventure!")
+            ending_rewards(diamonds)
+            break
+
+
+if __name__ == "__main__":
+    main()
