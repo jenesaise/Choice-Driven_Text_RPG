@@ -23,7 +23,7 @@ for i in range(4):
         break
     else:
         display_scene(current_scene)
-        user_input = input("Enter your choice: ")
+        user_input = int(input("Enter your choice: "))
         selected_choice, choicenumber = get_valid_user_input(current_scene, user_input)
 
         choice_data = current_scene[selected_choice]
