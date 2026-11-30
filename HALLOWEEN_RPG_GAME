@@ -484,7 +484,7 @@ def main():
         )
         current_scene = choice_data
 
-       if hp<=0:
+        if hp<=0:
             print("hp has become 0. game over!")
             break               
                           
