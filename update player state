@@ -10,5 +10,5 @@ def update_player_state(current_scene,toollist,diamonds,hp):
                 print("You got +" + got[11:] + " diamonds")
             elif got.startswith("HP:"):
                 hp -= int(got[5:])
-                print("Your health points decreased by" + got[5:] )
+                print("Your health points decreased by " + got[5:] )
     return toollist,diamonds,hp
