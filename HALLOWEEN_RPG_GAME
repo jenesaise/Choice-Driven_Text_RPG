@@ -174,7 +174,7 @@ storymap = {
                                                            }
                                           ,"choice 3.1.2": {
                                                             "text": "Rest on the stone bench."
-                                                            ,"Stage 4": "You sit on a stone bench. A friendly specter floats down from an autumn tree, holding a basket of glittering fruit. & HP: +5"
+                                                            ,"Stage 4": "You sit on a stone bench. A friendly specter floats down from an autumn tree, holding a basket of glittering fruit. & HP: -5"
                                                             ,"choice 3.1.2.1": {"text": "Open the ghostly tin box."}
                                                             ,"choice 3.1.2.2": {"text": "Laugh off the loud boo."}
                                                             ,"choice 3.1.2.3": {"text": "Pack away sweet sugar plums."}
