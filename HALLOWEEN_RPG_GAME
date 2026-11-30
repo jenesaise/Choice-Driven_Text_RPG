@@ -287,18 +287,17 @@ def get_valid_user_input(current_scene, user_input, choicelist):
 
 def update_player_state(current_scene,toollist,diamonds,hp):
     for key in current_scene:
-        if " & " in current_scene[key]:
-            if key.startswith("Stage"):
-                got = current_scene[key].split(" & ")[1]
-                if got.startswith("Tools:"):
-                    toollist.append(got[7:])
-                    print("You got " + got[7:] + " tool")
-                elif got.startswith("Diamonds:"):
-                    diamonds += int(got[11:])
-                    print("You got +" + got[11:] + " diamonds")
-                elif got.startswith("HP:"):
-                    hp += int(got[5:])
-                    print("Your health points decreased by" + got[5:] )
+        if key.startswith("Stage") and " & " in current_scene[key]:
+            got = current_scene[key].split(" & ")[1]
+            if got.startswith("Tools:"):
+                toollist.append(got[7:])
+                print("You got " + got[7:] + " tool")
+            elif got.startswith("Diamonds:"):
+                diamonds += int(got[11:])
+                print("You got +" + got[11:] + " diamonds")
+            elif got.startswith("HP:"):
+                hp -= int(got[5:])
+                print("Your health points decreased by " + got[5:] )
     return toollist,diamonds,hp
 
 def check_inventory(choice_data, toollist, hp, diamonds):
@@ -485,6 +484,10 @@ def main():
         )
         current_scene = choice_data
 
+       if hp<=0:
+            print("hp has become 0. game over!")
+            break               
+                          
         has_choices = any(key.startswith("choice") for key in current_scene)
         if not has_choices:
             display_scene(current_scene, hp, diamonds, toollist)
