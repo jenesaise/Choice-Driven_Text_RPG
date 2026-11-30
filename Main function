@@ -49,7 +49,6 @@ def main():
         has_choices = any(key.startswith("choice") for key in current_scene)
         if not has_choices:
             display_scene(current_scene, hp, diamonds, toollist)
-            slow_print("You have reached the end of your adventure!")
             ending_rewards(diamonds)
             break
 
