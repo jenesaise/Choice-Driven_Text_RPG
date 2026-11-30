@@ -1,26 +1,40 @@
-def check_inventory(choice_data, scene_data, toollist, hp, diamonds):
-    choice_text = choice_data.get("text", "") #giving u the scene, and if the scene doesnt exist u basically get an empty string instead of the program crashing
+def check_inventory(choice_data, toollist, hp, diamonds):
+    choice_text = choice_data.get("text", "")
 
-    #checking the story and the tool rquired for it.
     if "*" in choice_text and "Tools:" in choice_text:
-        required_tool = choice_text.split("Tools:")[-1].strip() #we do -1 to get the last item of the sentence/story which is our actual tool and we do strip() to get rid of any leading spaces
-
-        #if the tool isnt in our inventory we will return False
+        required_tool = choice_text.split("Tools:")[-1].strip()
         if required_tool not in toollist:
             print("You need the", required_tool, "to do this!")
             return False, hp, diamonds, toollist
+        
+    if "*" in choice_text and "Diamonds:" in choice_text:
+        metadata = choice_text.split("*")[-1].strip()
+        if "Diamonds:" in metadata:
+            required_diamonds = int(metadata.split("Diamonds:")[-1].strip())
+            if required_diamonds > 0:
+                if diamonds < required_diamonds:
+                    print("You need", required_diamonds, "diamonds to do this!")
+                    return False, hp, diamonds, toollist
 
-    # Handle rewards or requirements in the selected choice itself cause our dictionary has sometimes have choices like this to handle
+    if "*" in choice_text and "HP:" in choice_text:
+        metadata = choice_text.split("*")[-1].strip()
+        if "HP:" in metadata:
+            required_hp = int(metadata.split("HP:")[-1].strip())
+            if required_hp > 0:
+                if hp < required_hp:
+                    print("You don't have enough HP to do this!")
+                    return False, hp, diamonds, toollist
+
     if "*" in choice_text:
         metadata = choice_text.split("*")[-1].strip()
-
         if "HP:" in metadata:
-            hp_change = int(metadata.split("HP:")[-1].strip()) 
-            hp -= hp_change
-            print("HP lost by", hp_change)
+            hp_change = int(metadata.split("HP:")[-1].strip())
+            if hp_change < 0:
+                hp -= abs(hp_change)
+                print("HP lost by", abs(hp_change))
         if "Diamonds:" in metadata:
             diamond_change = int(metadata.split("Diamonds:")[-1].strip())
-            diamonds -= diamond_change
-            print("You lost", diamond_change, "diamonds!")
-
+            if diamond_change < 0:
+                diamonds -= abs(diamond_change)
+                print("You lost", abs(diamond_change), "diamonds!")
     return True, hp, diamonds, toollist
