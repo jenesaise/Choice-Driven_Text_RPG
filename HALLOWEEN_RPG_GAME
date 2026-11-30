@@ -181,7 +181,7 @@ storymap = {
                                           ,"choice 3.1.3": {
                                                             "text": "Walk toward marble angel statue."
                                                             ,"Stage 4": "You approach a marble angel statue. In its hands, a carved lantern gleams with hidden light. & Tools: Silver Coin"
-                                                            ,"choice 3.1.3.1": {"text": "Inspect the dark iron tin * Tools: Silver Coin."}
+                                                            ,"choice 3.1.3.1": {"text": "Inspect the dark iron tin * Tools: Silver Coin"}
                                                             ,"choice 3.1.3.2": {"text": "Dodge turning marble statue heads."}
                                                             ,"choice 3.1.3.3": {"text": "Collect antique silver coins found."}
                                                            }
