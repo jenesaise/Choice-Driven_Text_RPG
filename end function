@@ -1,16 +1,25 @@
-def slow_print(text, delay=0.3):   #helper function
+import os
+#helper function
+def slow_print(text, delay=0.3):
     import time
     words = text.split()
     for word in words :
         print(word, end=" ", flush=True)
         time.sleep(delay)
-    print()  # Moves to a new line when the sentence finishes
+    print() 
 
-    
+#recursive function
+def box_open(boxstring):
+    if ">" not in boxstring:
+        return boxstring
+    else:
+        splitpos = boxstring.find(">")
+        return box_open(boxstring[splitpos+2:])     
 
+#ending function
 def ending_rewards(diamonds):
 
-    chocolates = ["Now","galaxy", "paradise", "dairy milk", "snickers",  "Toblerone", "reeses", "mars", "milky way", "Roll ups", "M&Ms", "maltesers", "Twix", "Hershey's", "bounty", "ferrero rocher", "kitkat(UK)", "kinder egg", "kinder bueno", "Milka brookies"] #ranked
+    chocolates = ["Now","galaxy", "paradise", "dairy milk", "snickers",  "Toblerone", "reeses", "mars", "milky way", "Roll ups", "M&Ms", "maltesers", "Twix", "Hershey's", "bounty", "ferrero rocher", "kitkat(UK)", "kinder egg", "kinder bueno", "Milka brookies"] 
     import random
     diamonds_won = random.randint(10, 100)
     candy_won = chocolates[random.randint(0,len(chocolates)-1)]
@@ -25,7 +34,7 @@ def ending_rewards(diamonds):
     time.sleep(0.5)
     print("Congratulations!!You won", win)
     time.sleep(1.5)
-    slow_print("Exchanging all the diamonds for more chocolate...")  # (add a time wali cheez here if can)
+    slow_print("Exchanging all the diamonds for more chocolate...") 
     diamonds_exchange = (diamonds_won + diamonds) % len(chocolates)
     time.sleep(1)
     print("You got additional " + chocolates[diamonds_exchange] + " chocolate!")
@@ -33,5 +42,4 @@ def ending_rewards(diamonds):
     time.sleep(2)
     print()
     print("*** THE END! ***")
-    
-   #insert animation
+    os.startfile("Hamster_eding_of_my_Presentation.gif") #for this put the animation file in the same folder as your python project
