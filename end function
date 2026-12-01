@@ -1,3 +1,4 @@
+
 import os
 #helper function
 def slow_print(text, delay=0.3):
@@ -42,4 +43,4 @@ def ending_rewards(diamonds):
     time.sleep(2)
     print()
     print()
-    os.startfile("Hamster_eding_of_my_Presentation.gif") #for this put the animation file in the same folder as your python project
+    os.startfile("Hamster_eding_of_my_Presentation.gif")
