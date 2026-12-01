@@ -12,14 +12,16 @@ def main():
     while True:
         display_scene(current_scene, hp, diamonds, toollist)
         print("\nEnter a choice number, or type SAVE, LOAD, or QUIT.")
-        user_input = input("Your choice: ").strip()
+        user_input = input("Your choice(Enter 1,2 or 3): ").strip()
 
         if user_input.lower() == "save":
             save_and_load_game("save", choicelist, hp, diamonds, toollist)
-            continue
+            break
 
         if user_input.lower() == "load":
-            choicelist, hp, diamonds, toollist = save_and_load_game("load", choicelist, hp, diamonds, toollist)
+            choicelist, hp, diamonds, toollist = save_and_load_game(
+                "load", choicelist, hp, diamonds, toollist
+            )
             current_scene = get_saved_scene(storymap, choicelist)
             continue
 
@@ -27,20 +29,31 @@ def main():
             print("Thanks for playing!")
             break
 
-        choice_key, choice_number = get_valid_user_input(current_scene, user_input, choicelist)
+        choice_key, choice_number = get_valid_user_input(
+            current_scene, user_input, choicelist
+        )
         choice_data = current_scene[choice_key]
 
-        valid, hp, diamonds, toollist = check_inventory(choice_data, toollist, hp, diamonds)
+        valid, hp, diamonds, toollist = check_inventory(
+            choice_data, toollist, hp, diamonds
+        )
         if not valid:
             continue
 
         choicelist.append(choice_number)
-        toollist, diamonds, hp = update_player_state(choice_data, toollist, diamonds, hp)
+        toollist, diamonds, hp = update_player_state(
+            choice_data, toollist, diamonds, hp
+        )
         current_scene = choice_data
 
+        if hp<=0:
+            print("hp has become 0. game over!")
+            break               
+                          
         has_choices = any(key.startswith("choice") for key in current_scene)
         if not has_choices:
             display_scene(current_scene, hp, diamonds, toollist)
+            slow_print("You have reached the end of your adventure!")
             ending_rewards(diamonds)
             break
 
