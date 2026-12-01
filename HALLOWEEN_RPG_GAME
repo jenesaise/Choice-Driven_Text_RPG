@@ -435,7 +435,7 @@ def ending_rewards(diamonds):
 
     time.sleep(2)
     print()
-    print("*** THE END! ***")
+    print()
     os.startfile("Hamster_eding_of_my_Presentation.gif")
 
 
