@@ -4,11 +4,11 @@ def update_player_state(current_scene,toollist,diamonds,hp):
             got = current_scene[key].split(" & ")[1]
             if got.startswith("Tools:"):
                 toollist.append(got[7:])
-                print("You got " + got[7:] + " tool")
+                print("You got " + got[7:] + " tool" + " because of the choice you chose")
             elif got.startswith("Diamonds:"):
                 diamonds += int(got[11:])
-                print("You got +" + got[11:] + " diamonds")
+                print("You got +" + got[11:] + " diamonds" + " because of the choice you chose")
             elif got.startswith("HP:"):
                 hp -= int(got[5:])
-                print("Your health points decreased by " + got[5:] )
+                print("Your health points decreased by " + got[5:] + " because of the choice you chose" )
     return toollist,diamonds,hp
