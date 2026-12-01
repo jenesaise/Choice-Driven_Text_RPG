@@ -1,60 +1,44 @@
-import json #this is a library that helps store python data as text
+import json 
 
 def get_saved_scene(storymap, choicelist):
     current_scene = storymap
-
-    # Join the choices together with dots
-    choice_number = ".".join(str(choice) for choice in choicelist)
-
-    # Add "choice " to the beginning
-    choice_key = "choice " + choice_number
-
-    # Find the stage and move inside it
-    stage_key = next(
-        key for key in current_scene
-        if key.startswith("Stage")
-    )
-
-    current_scene = current_scene[stage_key]
-
-    # Move into the player's saved choice
-    current_scene = current_scene[choice_key]
-
+    for choice_number in choicelist:
+        available_choices = []
+        for key in current_scene:
+            if key.startswith("choice"):
+                available_choices.append(key)
+        if choice_number > len(available_choices):
+            return storymap
+        selected_choice = available_choices[choice_number - 1]
+        current_scene = current_scene[selected_choice]
     return current_scene
 
-
 def save_and_load_game(action, choicelist, hp, diamonds, toollist):
-    #the action parameter allows us to know whether we have to "save" the game or "load" the game
+
     filename = "savegame.txt"
 
     if action == "save":
-        #new dictionary to hold players information
         game_data = {
             "choices": choicelist,
             "hp": hp,
             "diamonds": diamonds,
             "inventory": toollist
         }
-
         with open(filename, "w") as file:
             json.dump(game_data, file, indent=4)
-
         print("Game saved successfully!")
 
     elif action == "load":
         try:
             with open(filename, "r") as file:
                 game_data = json.load(file)
-
             choicelist = game_data["choices"]
             hp = game_data["hp"]
             diamonds = game_data["diamonds"]
             toollist = game_data["inventory"]
-
             print("Game loaded successfully!")
-
             return choicelist, hp, diamonds, toollist
-
+        
         except FileNotFoundError:
             print("No saved game found!")
 
