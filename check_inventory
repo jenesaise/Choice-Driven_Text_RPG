@@ -29,12 +29,14 @@ def check_inventory(choice_data, toollist, hp, diamonds):
         metadata = choice_text.split("*")[-1].strip()
         if "HP:" in metadata:
             hp_change = int(metadata.split("HP:")[-1].strip())
-            if hp_change < 0:
-                hp -= abs(hp_change)
-                print("HP lost by", abs(hp_change))
+            hp -= abs(hp_change)
+            print("HP lost by", abs(hp_change))
         if "Diamonds:" in metadata:
             diamond_change = int(metadata.split("Diamonds:")[-1].strip())
-            if diamond_change < 0:
-                diamonds -= abs(diamond_change)
-                print("You lost", abs(diamond_change), "diamonds!")
+            diamonds -= abs(diamond_change)
+            print("You lost", abs(diamond_change), "diamonds!")
+        if "Tools:" in metadata:
+            Tool_Change = metadata.split("Tools:")[-1].strip()
+            toollist.remove(Tool_Change)
+        
     return True, hp, diamonds, toollist
