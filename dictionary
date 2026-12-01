@@ -39,23 +39,23 @@ storymap = {
                                                            ,"choice 1.2.1.3": {"text": "Slide down the laundry chute."}
                                                           }
                                           ,"choice 1.2.2": {
-                                                           "text": "Refuse the bowl and demand real candy."
-                                                           ,"Stage 4": "The porcelain mask cracks wide open. A floating spectral orb drifts out from inside, filling the long hallway with chilling ghostly light. & HP: -10"
+                                                           "text": "Refuse the bowl and demand real candy. * HP: 10"
+                                                           ,"Stage 4": "The porcelain mask cracks wide open. A floating spectral orb drifts out from inside, filling the long hallway with chilling ghostly light."
                                                            ,"choice 1.2.2.1": {"text": "Follow the floating spectral light."}
                                                            ,"choice 1.2.2.2": {"text": "Run from the chilling wind."}
                                                            ,"choice 1.2.2.3": {"text": "Catch the raining candy drops."}
                                                           }
                                           ,"choice 1.2.3": {
-                                                           "text": "Slap the bowl out of their hands."
-                                                           ,"Stage 4": "You leap off the porch and sprint toward the dark backyard gardens. Night wind howls around you as tall hedges hide your path. & HP: -15"
+                                                           "text": "Slap the bowl out of their hands. * HP: 15"
+                                                           ,"Stage 4": "You leap off the porch and sprint toward the dark backyard gardens. Night wind howls around you as tall hedges hide your path."
                                                            ,"choice 1.2.3.1": {"text": "Open the iron casket hidden."}
                                                            ,"choice 1.2.3.2": {"text": "Search through the garden weeds."}
                                                            ,"choice 1.2.3.3": {"text": "Eat the gourmet chocolates found."}
                                                           }
                                          }
                           ,"choice 1.3": {
-                                          "text": "Run off the porch back to the street."
-                                          ,"Stage 3": "As you turn around, the wooden porch steps collapse underneath your feet. You slide down a steep dirt chute, landing deep inside dark underground caverns. & HP: -10"
+                                          "text": "Run off the porch back to the street. * HP: 10"
+                                          ,"Stage 3": "As you turn around, the wooden porch steps collapse underneath your feet. You slide down a steep dirt chute, landing deep inside dark underground caverns."
                                           ,"choice 1.3.1": {
                                                            "text": "Walk to the glowing stone altar."
                                                            ,"Stage 4": "Stone pedestals in the cavern hold heavy chests. Glowing light fills the cave as giant carved pumpkin mouths open wide."
@@ -71,8 +71,8 @@ storymap = {
                                                            ,"choice 1.3.2.3": {"text": "Open the vintage toy chest."}
                                                           }
                                           ,"choice 1.3.3": {
-                                                           "text": "Sit down and strike a match."
-                                                           ,"Stage 4": "Sparks illuminate damp stone walls scrawled with frantic warnings. Whispering shadows circle close around you in the dark. & HP: -5"
+                                                           "text": "Sit down and strike a match. * HP: 5"
+                                                           ,"Stage 4": "Sparks illuminate damp stone walls scrawled with frantic warnings. Whispering shadows circle close around you in the dark."
                                                            ,"choice 1.3.3.1": {"text": "Unlock the secret wall safe."}
                                                            ,"choice 1.3.3.2": {"text": "Run away from cold hands."}
                                                            ,"choice 1.3.3.3": {"text": "Step behind sliding stone panels."}
@@ -100,16 +100,16 @@ storymap = {
                                                             ,"choice 2.1.2.3": {"text": "Take the glowing glass jar."}
                                                            }
                                           ,"choice 2.1.3": {
-                                                            "text": "Knock on the oak bark three times."
-                                                            ,"Stage 4": "The ground shakes. The roots split open to reveal a stone staircase spiraling down into total darkness. & HP: -5"
+                                                            "text": "Knock on the oak bark three times. * HP: 5"
+                                                            ,"Stage 4": "The ground shakes. The roots split open to reveal a stone staircase spiraling down into total darkness."
                                                             ,"choice 2.1.3.1": {"text": "Inspect the heavy granite box."}
                                                             ,"choice 2.1.3.2": {"text": "Slide down the soft leaves."}
                                                             ,"choice 2.1.3.3": {"text": "Pick glowing bubblegum mushrooms."}
                                                            }
                                          }
                           ,"choice 2.2": {
-                                          "text": "Jump over the wooden fence."
-                                          ,"Stage 3": "You land in an overgrown witch's herb garden. Glowing purple pumpkins grow on thick thorny vines, and a gravel path winds toward a gazebo. & HP: -5"
+                                          "text": "Jump over the wooden fence. * HP: 5"
+                                          ,"Stage 3": "You land in an overgrown witch's herb garden. Glowing purple pumpkins grow on thick thorny vines, and a gravel path winds toward a gazebo."
                                           ,"choice 2.2.1": {
                                                             "text": "Pick a glowing purple pumpkin."
                                                             ,"Stage 4": "The purple pumpkin cracks open, revealing a velvet pouch nestled inside. Strange magic pulses warmly around your hands. & Diamonds: +10"
@@ -136,8 +136,8 @@ storymap = {
                                           "text": "Inspect the metal storm doors."
                                           ,"Stage 3": "You spot basement storm doors built into the side of the house. Heavy chains lock them, but the rusted padlock looks weak. & Tools: Iron Crowbar"
                                           ,"choice 2.3.1": {
-                                                            "text": "Smash the rusted padlock open."
-                                                            ,"Stage 4": "You smash the lock with a stone. The doors fly open, releasing a rush of cold air from the dark basement below. & HP: -10"
+                                                            "text": "Smash the rusted padlock open. * HP: 10"
+                                                            ,"Stage 4": "You smash the lock with a stone. The doors fly open, releasing a rush of cold air from the dark basement below."
                                                             ,"choice 2.3.1.1": {"text": "Open the small lock box."}
                                                             ,"choice 2.3.1.2": {"text": "Outrun the loud yard guards."}
                                                             ,"choice 2.3.1.3": {"text": "Grab vintage candy bar boxes."}
@@ -172,8 +172,8 @@ storymap = {
                                                             ,"choice 3.1.1.3": {"text": "Eat glowing sugar gummy worms."}
                                                            }
                                           ,"choice 3.1.2": {
-                                                            "text": "Rest on the stone bench."
-                                                            ,"Stage 4": "You sit on a stone bench. A friendly specter floats down from an autumn tree, holding a basket of glittering fruit. & HP: +5"
+                                                            "text": "Rest on the stone bench. * HP: 5"
+                                                            ,"Stage 4": "You sit on a stone bench. A friendly specter floats down from an autumn tree, holding a basket of glittering fruit."
                                                             ,"choice 3.1.2.1": {"text": "Open the ghostly tin box."}
                                                             ,"choice 3.1.2.2": {"text": "Laugh off the loud boo."}
                                                             ,"choice 3.1.2.3": {"text": "Pack away sweet sugar plums."}
@@ -181,7 +181,7 @@ storymap = {
                                           ,"choice 3.1.3": {
                                                             "text": "Walk toward marble angel statue."
                                                             ,"Stage 4": "You approach a marble angel statue. In its hands, a carved lantern gleams with hidden light. & Tools: Silver Coin"
-                                                            ,"choice 3.1.3.1": {"text": "Inspect the dark iron tin * Tools: Silver Coin."}
+                                                            ,"choice 3.1.3.1": {"text": "Inspect the dark iron tin * Tools: Silver Coin"}
                                                             ,"choice 3.1.3.2": {"text": "Dodge turning marble statue heads."}
                                                             ,"choice 3.1.3.3": {"text": "Collect antique silver coins found."}
                                                            }
@@ -212,8 +212,8 @@ storymap = {
                                                            }
                                          }
                           ,"choice 3.3": {
-                                          "text": "Take shortcut through cornfield."
-                                          ,"Stage 3": "You detour into a dense cornfield bordering the graveyard. Towering cornstalks block out the moonlight as wind rustles through the maze. & HP: -5"
+                                          "text": "Take shortcut through cornfield. * HP: 40"
+                                          ,"Stage 3": "You detour into a dense cornfield bordering the graveyard. Towering cornstalks block out the moonlight as wind rustles through the maze."
                                           ,"choice 3.3.1": {
                                                             "text": "Walk toward the wooden scarecrow."
                                                             ,"Stage 4": "You reach a clearing in the corn where a scarecrow stands holding a carved wooden mystery box."
@@ -222,8 +222,8 @@ storymap = {
                                                             ,"choice 3.3.1.3": {"text": "Take bags of sweet candy corn."}
                                                            }
                                           ,"choice 3.3.2": {
-                                                            "text": "Run deep through corn rows."
-                                                            ,"Stage 4": "You sprint deeper into the maze. You trip into an old underground storm bunker hidden between the stalks. & HP: -15"
+                                                            "text": "Run deep through corn rows. * HP: 60"
+                                                            ,"Stage 4": "You sprint deeper into the maze. You trip into an old underground storm bunker hidden between the stalks."
                                                             ,"choice 3.3.2.1": {"text": "Open the metal survival tin."}
                                                             ,"choice 3.3.2.2": {"text": "Break through tall corn stalks."}
                                                             ,"choice 3.3.2.3": {"text": "Follow the friendly stray dog."}
@@ -238,5 +238,3 @@ storymap = {
                                          }
                          }
            }
-
-
