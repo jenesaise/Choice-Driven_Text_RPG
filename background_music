@@ -1,0 +1,10 @@
+import pygame
+
+def play_background_music():
+    pygame.mixer.init()
+    pygame.mixer.music.load("halloween_background.mp3")
+    pygame.mixer.music.set_volume(0.4)
+    pygame.mixer.music.play(-1)  # -1 means loop forever
+
+def stop_background_music():
+    pygame.mixer.music.stop()
