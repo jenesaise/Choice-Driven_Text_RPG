@@ -214,7 +214,7 @@ storymap = {
                                          }
                           ,"choice 3.3": {
                                           "text": "Take shortcut through cornfield."
-                                          ,"Stage 3": "You detour into a dense cornfield bordering the graveyard. Towering cornstalks block out the moonlight as wind rustles through the maze. & HP: -5"
+                                          ,"Stage 3": "You detour into a dense cornfield bordering the graveyard. Towering cornstalks block out the moonlight as wind rustles through the maze. & HP: -40"
                                           ,"choice 3.3.1": {
                                                             "text": "Walk toward the wooden scarecrow."
                                                             ,"Stage 4": "You reach a clearing in the corn where a scarecrow stands holding a carved wooden mystery box."
@@ -224,7 +224,7 @@ storymap = {
                                                            }
                                           ,"choice 3.3.2": {
                                                             "text": "Run deep through corn rows."
-                                                            ,"Stage 4": "You sprint deeper into the maze. You trip into an old underground storm bunker hidden between the stalks. & HP: -15"
+                                                            ,"Stage 4": "You sprint deeper into the maze. You trip into an old underground storm bunker hidden between the stalks. & HP: -60"
                                                             ,"choice 3.3.2.1": {"text": "Open the metal survival tin."}
                                                             ,"choice 3.3.2.2": {"text": "Break through tall corn stalks."}
                                                             ,"choice 3.3.2.3": {"text": "Follow the friendly stray dog."}
