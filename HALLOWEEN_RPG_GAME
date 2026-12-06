@@ -1,4 +1,5 @@
 import json
+import os
 storymap = {
             "Stage 1": "Fog blankets the dark street at 9:00 PM. A strange Victorian house glows with violet light at the end of the block, while a carved pumpkin on its porch whispers your name softly. Next to the estate, a rusty iron gate leads toward an old neighborhood graveyard."
             ,"choice 1": {
@@ -243,34 +244,34 @@ storymap = {
 def display_scene(current_scene, hp, diamonds, toollist): 
 
     for key in current_scene:
-        if key.startswith("Stage"): 
+        if key.startswith("Stage"):       #printing the scenario
             print("\n" + "=" * 60)
             print(key.upper())
             print("=" * 60)
             scene_text = current_scene[key].split(" & ")[0]
             print(scene_text)
     
-    if "text" in current_scene:
+    if "text" in current_scene:         #for the inside choice dictionary
         stage_found = False
         for key in current_scene:
             if key.startswith("Stage"):
                 stage_found = True
-        if stage_found == False:
-            print(current_scene["text"].split(" * ")[0])
+        if stage_found == False:                                             #last choice
+            print(current_scene["text"].split(" * ")[0])                     #print the last choice's description(value of "text" key) without the required inventory
             if " * " in current_scene["text"]:
-                print("required: " + current_scene["text"].split(" * ")[1])
+                print("required: " + current_scene["text"].split(" * ")[1])  #print the required inventory for that choice
 
     print("\n" + "-" * 60)
-    print("PLAYER STATUS")
+    print("PLAYER STATUS")      #printing all the inventory player has
     print("-" * 60)
     print("HP:", hp)
     print("Diamonds:", diamonds)
     print("Inventory:", toollist)
    
     print("\nAVAILABLE CHOICES")
-    for key in current_scene:
-        if key.startswith("choice"):
-            choice_text = current_scene[key]["text"].split(" * ")[0]
+    for key in current_scene:                                           #loops through all the 3 choices
+        if key.startswith("choice"):                                    #stage key is not needed
+            choice_text = current_scene[key]["text"].split(" * ")[0]    #getting the choice description without the required inventory. accessing the choice dictionary through current_scene[key]
             print(key + ":" + choice_text)
     print("=" * 60)
 
@@ -278,62 +279,62 @@ def get_valid_user_input(current_scene, user_input, choicelist):
     available_choices = []
     for key in current_scene:
         if key.startswith("choice"):
-            available_choices.append(key)
+            available_choices.append(key)            
     while True:
-        if user_input.isdigit():
+        if user_input.isdigit():                 #checks if a number entered
             choice_number = int(user_input)
-            if 1 <= choice_number <= len(available_choices):
-                return available_choices[choice_number - 1], choice_number
-        print("Invalid choice! Please select an available option.")
-        user_input = input("Enter your choice: ")
+            if 1 <= choice_number <= len(available_choices):       #checks number of choice enetered is in range of available choices      
+                return available_choices[choice_number - 1], choice_number    #returns dictionary name of choice selected and user input but as integer data type. and quits while loop and function
+        print("Invalid choice! Please select an available option.")    #if doesnt meet any one of the two if conditions
+        user_input = input("Enter your choice: ")                        #take input again
 
 def update_player_state(current_scene,toollist,diamonds,hp):
     for key in current_scene:
-        if key.startswith("Stage") and " & " in current_scene[key]:
-            got = current_scene[key].split(" & ")[1]
-            if got.startswith("Tools:"):
-                toollist.append(got[7:])
+        if key.startswith("Stage") and " & " in current_scene[key]:                           #if smth given(stage has &)
+            got = current_scene[key].split(" & ")[1]                                          #what gained
+            if got.startswith("Tools:"):                                                      #if a tool gained
+                toollist.append(got[7:])                                                      #add to inventory
                 print("You got " + got[7:] + " tool" + " because of the choice you chose")
             elif got.startswith("Diamonds:"):
                 diamonds += int(got[11:])
                 print("You got +" + got[11:] + " diamonds" + " because of the choice you chose")
-            elif got.startswith("HP:"):
-                hp -= int(got[5:])
+            elif got.startswith("HP:"): 
+                hp -= int(got[5:])                #decreased hp
                 print("Your health points decreased by " + got[5:] + " because of the choice you chose" )
     return toollist,diamonds,hp
 
 def check_inventory(choice_data, toollist, hp, diamonds):
-    choice_text = choice_data.get("text", "")
+    choice_text = choice_data.get("text", "")       #get value of "text" key from dictionary and if not there, give ""
 
-    if "*" in choice_text and "Tools:" in choice_text:
-        required_tool = choice_text.split("Tools:")[-1].strip()
-        if required_tool not in toollist:
-            print("You need the", required_tool, "to do this!")
-            return False, hp, diamonds, toollist
+    if "*" in choice_text and "Tools:" in choice_text:           #if required is a tool
+        required_tool = choice_text.split("Tools:")[-1].strip()  #get the required tool
+        if required_tool not in toollist:                        #if player doesnt have what is required
+            print("You need the", required_tool, "to do this! Cannot chose this choice.")  
+            return False, hp, diamonds, toollist 
         
-    if "*" in choice_text and "Diamonds:" in choice_text:
-        metadata = choice_text.split("*")[-1].strip()
-        if "Diamonds:" in metadata:
-            required_diamonds = int(metadata.split("Diamonds:")[-1].strip())
+    if "*" in choice_text and "Diamonds:" in choice_text:     
+        metadata = choice_text.split("*")[-1].strip()                         #what is required
+        if "Diamonds:" in metadata:                                           #if required is diamonds
+            required_diamonds = int(metadata.split("Diamonds:")[-1].strip())  #get the required diamonds
             if required_diamonds > 0:
-                if diamonds < required_diamonds:
-                    print("You need", required_diamonds, "diamonds to do this!")
+                if diamonds < required_diamonds:                              #if player doesnt have the required diamonds
+                    print("You need", required_diamonds, "diamonds to do this! Cannot chose this choice.")
                     return False, hp, diamonds, toollist
 
     if "*" in choice_text and "HP:" in choice_text:
-        metadata = choice_text.split("*")[-1].strip()
-        if "HP:" in metadata:
-            required_hp = int(metadata.split("HP:")[-1].strip())
+        metadata = choice_text.split("*")[-1].strip()             #what is required
+        if "HP:" in metadata:                                     #if required is health points
+            required_hp = int(metadata.split("HP:")[-1].strip())  #get the required health points
             if required_hp > 0:
-                if hp < required_hp:
-                    print("You don't have enough HP to do this!")
+                if hp < required_hp:                              #if player doesnt have the required hp
+                    print("You don't have enough HP to do this! Cannot chose this choice.")
                     return False, hp, diamonds, toollist
 
     if "*" in choice_text:
-        metadata = choice_text.split("*")[-1].strip()
-        if "HP:" in metadata:
-            hp_change = int(metadata.split("HP:")[-1].strip())
-            hp -= abs(hp_change)
+        metadata = choice_text.split("*")[-1].strip()    #get what is required
+        if "HP:" in metadata:                            #if hp required
+            hp_change = int(metadata.split("HP:")[-1].strip()) #how much hp required 
+            hp -= abs(hp_change)                               #using hp so decrease that much from inventory
             print("HP lost by", abs(hp_change))
         if "Diamonds:" in metadata:
             diamond_change = int(metadata.split("Diamonds:")[-1].strip())
@@ -347,16 +348,16 @@ def check_inventory(choice_data, toollist, hp, diamonds):
 
 def get_saved_scene(storymap, choicelist):
     current_scene = storymap
-    for choice_number in choicelist:
+    for choice_number in choicelist:                           #choicelist has previous choices chosen so loops through those choices to get the level of dictionary game was at
         available_choices = []
         for key in current_scene:
             if key.startswith("choice"):
-                available_choices.append(key)
-        if choice_number > len(available_choices):
-            return storymap
-        selected_choice = available_choices[choice_number - 1]
-        current_scene = current_scene[selected_choice]
-    return current_scene
+                available_choices.append(key)                   #collects all the choices possible
+        if choice_number > len(available_choices):              #if choicelist was altered in the file and contained a number that was more than the available choices(like 5 or smth)
+            return storymap                                     #will just go beck to beginning
+        selected_choice = available_choices[choice_number - 1]  #gets the dictionary name of the choice that was chosen. array indexing starts from 0 but choices from 1
+        current_scene = current_scene[selected_choice]          #access inner dictionary
+    return current_scene                                        #returns the inside dictionary game was before at
 
 def save_and_load_game(action, choicelist, hp, diamonds, toollist):
 
@@ -369,54 +370,54 @@ def save_and_load_game(action, choicelist, hp, diamonds, toollist):
             "diamonds": diamonds,
             "inventory": toollist
         }
-        with open(filename, "w") as file:
-            json.dump(game_data, file, indent=4)
+        with open(filename, "w") as file:               #open file in write mode
+            json.dump(game_data, file, indent=4)        #store in file
         print("Game saved successfully!")
 
     elif action == "load":
         try:
-            with open(filename, "r") as file:
-                game_data = json.load(file)
-            choicelist = game_data["choices"]
-            hp = game_data["hp"]
+            with open(filename, "r") as file:           #open file in read mode
+                game_data = json.load(file)             #load data from file into dictionary game_data
+                                                        #access respective values from dictionary:
+            choicelist = game_data["choices"]        
+            hp = game_data["hp"]                     
             diamonds = game_data["diamonds"]
             toollist = game_data["inventory"]
             print("Game loaded successfully!")
-            return choicelist, hp, diamonds, toollist
+            return choicelist, hp, diamonds, toollist    #return the saved data
         
-        except FileNotFoundError:
+        except FileNotFoundError:                        #if there is no file to read from
             print("No saved game found!")
 
-        except (json.JSONDecodeError, KeyError):
+        except (json.JSONDecodeError, KeyError):         #KeyError means having no/invalid key. other one is when file has some problems or is empty         
             print("The save file is invalid!")
 
-    return choicelist, hp, diamonds, toollist
+    return choicelist, hp, diamonds, toollist            #if loading fails, still returning. else None would get returned if loading fails
 
-import os
 #helper function
 def slow_print(text, delay=0.3):
-    import time
-    words = text.split()
-    for word in words :
-        print(word, end=" ", flush=True)
-        time.sleep(delay)
+    import time                             #time is a library
+    words = text.split()                    #splits a line/string of words into a list of words
+    for word in words :                     #loops through the list of words
+        print(word, end=" ", flush=True) 
+        time.sleep(delay)                   #stops execution of code for 0.3(delay) seconds
     print() 
 
 #recursive function
 def box_open(boxstring):
-    if ">" not in boxstring:
+    if ">" not in boxstring:          #reached the last box
         return boxstring
     else:
-        splitpos = boxstring.find(">")
-        return box_open(boxstring[splitpos+2:])     
+        splitpos = boxstring.find(">")        #if there is a inner box
+        return box_open(boxstring[splitpos+2:])   #go to inner box   
 
 #ending function
 def ending_rewards(diamonds):
 
     chocolates = ["Now","galaxy", "paradise", "dairy milk", "snickers",  "Toblerone", "reeses", "mars", "milky way", "Roll ups", "M&Ms", "maltesers", "Twix", "Hershey's", "bounty", "ferrero rocher", "kitkat(UK)", "kinder egg", "kinder bueno", "Milka brookies"] 
     import random
-    diamonds_won = random.randint(10, 100)
-    candy_won = chocolates[random.randint(0,len(chocolates)-1)]
+    diamonds_won = random.randint(10, 100) #generates a random integer between 10-100
+    candy_won = chocolates[random.randint(0,len(chocolates)-1)]   #gets a random index for chocolates list and then gets the chocolate at that index
 
     import time
 
@@ -429,74 +430,66 @@ def ending_rewards(diamonds):
     print("Congratulations!!You won", win)
     time.sleep(1.5)
     slow_print("Exchanging all the diamonds for more chocolate...") 
-    diamonds_exchange = (diamonds_won + diamonds) % len(chocolates)
+    diamonds_exchange = (diamonds_won + diamonds) % len(chocolates)          #adds diamonds already had and won from pandora box. % by len(chocolates) to make sure result is inside range of indexes of chocolates list
     time.sleep(1)
     print("You got additional " + chocolates[diamonds_exchange] + " chocolate!")
 
     time.sleep(2)
     print()
     print()
-    os.startfile("Hamster_eding_of_my_Presentation.gif")
+    os.startfile("Hamster_eding_of_my_Presentation.gif")    #tells computer to automatically open this file
 
 
 def main():
-    hp = 100
-    diamonds = 0
-    toollist = []
-    choicelist = []
-    current_scene = storymap
+    hp = 100           #start with maximum health points. can only decrease throughout game
+    diamonds = 0       #starts with 0 diamonds. can collect throghout game
+    toollist = []      #contains all the tools in inventory of player. can collect throghout game
+    choicelist = []    #keeps track of all the choices chosen
+    current_scene = storymap     #starts from start of dictionary
 
     print("=" * 60)
     slow_print("WELCOME TO THE HALLOWEEN RPG GAME!")
     print("=" * 60)
 
     while True:
-        display_scene(current_scene, hp, diamonds, toollist)
-        print("\nEnter a choice number, or type SAVE, LOAD, or QUIT.")
-        user_input = input("Your choice(Enter 1,2 or 3): ").strip()
+        display_scene(current_scene, hp, diamonds, toollist)                        #displaying state and choices
+        print("\nEnter a choice number(1, 2, or 3), or type SAVE, LOAD, or QUIT.")
+        user_input = input("Your choice: ").strip()
 
-        if user_input.lower() == "save":
-            save_and_load_game("save", choicelist, hp, diamonds, toollist)
-            break
+        if user_input.lower() == "save":   
+            save_and_load_game("save", choicelist, hp, diamonds, toollist)          #saves game
+            break                                                                   #quits the while loop
 
-        if user_input.lower() == "load":
-            choicelist, hp, diamonds, toollist = save_and_load_game(
-                "load", choicelist, hp, diamonds, toollist
-            )
+        if user_input.lower() == "load":                                            
+            choicelist, hp, diamonds, toollist = save_and_load_game("load", choicelist, hp, diamonds, toollist)   #loads game and stores the save data returned
             current_scene = get_saved_scene(storymap, choicelist)
             continue
 
         if user_input.lower() == "quit":
             print("Thanks for playing!")
-            break
+            break                                 #quits while loop
 
-        choice_key, choice_number = get_valid_user_input(
-            current_scene, user_input, choicelist
-        )
-        choice_data = current_scene[choice_key]
+        choice_key, choice_number = get_valid_user_input(current_scene, user_input, choicelist)   #checks user entered valid choice
+        choice_data = current_scene[choice_key]   #gets the dictionary of the choice chosen
 
-        valid, hp, diamonds, toollist = check_inventory(
-            choice_data, toollist, hp, diamonds
-        )
+        valid, hp, diamonds, toollist = check_inventory(choice_data, toollist, hp, diamonds) #checks if the chosen choice is valid by checking if required conditions met
         if not valid:
-            continue
+            continue           #skips rest of the lines and goes back to starting of while loop
 
-        choicelist.append(choice_number)
-        toollist, diamonds, hp = update_player_state(
-            choice_data, toollist, diamonds, hp
-        )
-        current_scene = choice_data
+        choicelist.append(choice_number)     #adds this new choice
+        toollist, diamonds, hp = update_player_state(choice_data, toollist, diamonds, hp)    #if won some inventory, updates it
+        current_scene = choice_data                      #now current_scene is the chosen choice's dictionary
 
-        if hp<=0:
+        if hp<=0:                    
             print("hp has become 0. game over!")
-            break               
+            break                              #game ended cuz no more health points left        
                           
-        has_choices = any(key.startswith("choice") for key in current_scene)
+        has_choices = any(key.startswith("choice") for key in current_scene)  #checks if last choice has been reached and no more choices to chose
         if not has_choices:
-            display_scene(current_scene, hp, diamonds, toollist)
+            display_scene(current_scene, hp, diamonds, toollist)    
             slow_print("You have reached the end of your adventure!")
-            ending_rewards(diamonds)
-            break
+            ending_rewards(diamonds)   #ending scene
+            break                      #quits while. end of game reached
 
 
 if __name__ == "__main__":
